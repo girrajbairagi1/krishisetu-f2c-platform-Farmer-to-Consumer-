@@ -1,11 +1,11 @@
-import React from 'react';
+﻿import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaTrash, FaShoppingCart, FaArrowRight, FaLeaf } from 'react-icons/fa';
 import { useCart } from '../context/CartContext';
 import { useTranslation } from 'react-i18next';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 
-const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || (import.meta.env.DEV ? 'http://localhost:5000' : 'https://krishisetu-backend-tjc9.onrender.com');
 
 export default function CartPage() {
   const { t } = useTranslation();
@@ -40,8 +40,8 @@ export default function CartPage() {
                   <img src={imageUrl} alt={item.name} className="w-20 h-20 rounded-xl object-cover" onError={e => { e.target.src = `https://via.placeholder.com/100x100/16a34a/fff?text=${encodeURIComponent(item.name)}`; }} />
                   <div className="flex-1">
                     <h3 className="font-semibold text-gray-900 dark:text-white">{item.name}</h3>
-                    <p className="text-green-600 font-bold text-lg">₹{item.price}/kg</p>
-                    <p className="text-xs text-gray-400">Subtotal: ₹{item.price * item.quantity}</p>
+                    <p className="text-green-600 font-bold text-lg">â‚¹{item.price}/kg</p>
+                    <p className="text-xs text-gray-400">Subtotal: â‚¹{item.price * item.quantity}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button onClick={() => updateQuantity(item.product?._id || item.product, item.quantity - 1)}
@@ -62,11 +62,11 @@ export default function CartPage() {
             <div className="card">
               <h2 className="font-bold text-gray-900 dark:text-white mb-4">Order Summary</h2>
               <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                <div className="flex justify-between"><span>Subtotal ({items.length} items)</span><span className="font-semibold text-gray-900 dark:text-white">₹{cartTotal}</span></div>
-                <div className="flex justify-between"><span>Delivery Fee</span><span className="font-semibold text-gray-900 dark:text-white">₹{deliveryFee}</span></div>
+                <div className="flex justify-between"><span>Subtotal ({items.length} items)</span><span className="font-semibold text-gray-900 dark:text-white">â‚¹{cartTotal}</span></div>
+                <div className="flex justify-between"><span>Delivery Fee</span><span className="font-semibold text-gray-900 dark:text-white">â‚¹{deliveryFee}</span></div>
                 <div className="flex justify-between"><span>Platform Fee</span><span className="text-green-600 font-medium">FREE</span></div>
                 <div className="border-t border-gray-100 dark:border-gray-700 pt-2 flex justify-between text-base font-bold text-gray-900 dark:text-white">
-                  <span>{t('cart.total')}</span><span className="text-green-600 text-xl">₹{total}</span>
+                  <span>{t('cart.total')}</span><span className="text-green-600 text-xl">â‚¹{total}</span>
                 </div>
               </div>
               <Link to="/checkout" className="btn-primary mt-4 w-full flex items-center justify-center gap-2">
@@ -89,3 +89,4 @@ export default function CartPage() {
     </div>
   );
 }
+

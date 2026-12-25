@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FaStar, FaMapMarkerAlt, FaShoppingCart, FaHeart, FaArrowUp, FaArrowDown, FaMinus, FaBolt, FaLeaf } from 'react-icons/fa';
 import { useAuth } from '../../context/AuthContext';
@@ -7,7 +7,7 @@ import { wishlistAPI } from '../../services/api';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
 
-const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || (import.meta.env.DEV ? 'http://localhost:5000' : 'https://krishisetu-backend-tjc9.onrender.com');
 
 const DELIVERY_ETAS = ['20 mins', '25 mins', '30 mins', '35 mins', '45 mins', '1 hr'];
 
@@ -65,7 +65,7 @@ export default function ProductCard({ product }) {
     <Link to={`/product/${product._id}`} className="block group">
       <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300 hover:-translate-y-1.5 flex flex-col h-full">
 
-        {/* Savings badge — top left */}
+        {/* Savings badge â€” top left */}
         {savingPct > 0 && (
           <div className="absolute top-3 left-3 z-10 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-md">
             {savingPct}% OFF
@@ -143,17 +143,17 @@ export default function ProductCard({ product }) {
             <div className="grid grid-cols-2 gap-2">
               <div className="text-center">
                 <p className="text-[10px] text-gray-400 font-medium mb-0.5">Market Price</p>
-                <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 line-through">₹{product.mandiPrice || product.price}/{product.unit || 'kg'}</p>
+                <p className="text-sm font-semibold text-gray-500 dark:text-gray-400 line-through">â‚¹{product.mandiPrice || product.price}/{product.unit || 'kg'}</p>
               </div>
               <div className="text-center border-l border-green-200 dark:border-green-700">
                 <p className="text-[10px] text-green-600 dark:text-green-400 font-medium mb-0.5">Our Price</p>
-                <p className="text-sm font-bold text-green-600 dark:text-green-400">₹{product.price}/{product.unit || 'kg'}</p>
+                <p className="text-sm font-bold text-green-600 dark:text-green-400">â‚¹{product.price}/{product.unit || 'kg'}</p>
               </div>
             </div>
             {savings > 0 && (
               <div className="mt-1.5 text-center">
                 <span className="text-[10px] font-bold text-green-700 dark:text-green-400 bg-green-100 dark:bg-green-900/50 px-2 py-0.5 rounded-full">
-                  💰 Save ₹{savings}/{product.unit || 'kg'}
+                  ðŸ’° Save â‚¹{savings}/{product.unit || 'kg'}
                 </span>
               </div>
             )}
@@ -175,3 +175,4 @@ export default function ProductCard({ product }) {
     </Link>
   );
 }
+

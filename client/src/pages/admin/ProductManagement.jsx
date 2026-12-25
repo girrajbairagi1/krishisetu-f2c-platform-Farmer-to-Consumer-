@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { FaTrash, FaSearch } from 'react-icons/fa';
 import { productAPI, adminAPI } from '../../services/api';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import toast from 'react-hot-toast';
 
-const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || (import.meta.env.DEV ? 'http://localhost:5000' : 'https://krishisetu-backend-tjc9.onrender.com');
 
 export default function ProductManagement() {
   const [products, setProducts] = useState([]);
@@ -73,9 +73,9 @@ export default function ProductManagement() {
                 </td>
                 <td className="py-3 text-gray-500">{p.farmerName || 'N/A'}</td>
                 <td className="py-3"><span className="badge badge-green">{p.category}</span></td>
-                <td className="py-3 text-right font-bold text-green-600">₹{p.price}</td>
+                <td className="py-3 text-right font-bold text-green-600">â‚¹{p.price}</td>
                 <td className="py-3 text-right text-gray-700 dark:text-gray-300">{p.quantity} {p.unit}</td>
-                <td className="py-3 text-right">⭐ {p.rating}</td>
+                <td className="py-3 text-right">â­ {p.rating}</td>
                 <td className="py-3 text-right">
                   <button onClick={() => deleteProduct(p._id)} className="p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors">
                     <FaTrash />
@@ -90,3 +90,4 @@ export default function ProductManagement() {
     </div>
   );
 }
+

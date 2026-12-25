@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FaStar, FaMapMarkerAlt, FaShoppingCart, FaArrowLeft, FaLeaf, FaUser } from 'react-icons/fa';
 import { productAPI, reviewAPI } from '../services/api';
@@ -9,7 +9,7 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 import OrderStatusBadge from '../components/common/OrderStatusBadge';
 import toast from 'react-hot-toast';
 
-const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
+const API_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || (import.meta.env.DEV ? 'http://localhost:5000' : 'https://krishisetu-backend-tjc9.onrender.com');
 
 export default function ProductDetailPage() {
   const { id } = useParams();
@@ -91,19 +91,19 @@ export default function ProductDetailPage() {
 
           <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm mb-4">
             <FaMapMarkerAlt className="text-green-500" />
-            <span>{product.farmerLocation || product.city} · {product.farmerName}</span>
+            <span>{product.farmerLocation || product.city} Â· {product.farmerName}</span>
           </div>
 
           <div className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-2xl p-4 mb-4">
             <div className="flex items-center justify-between mb-2">
               <div>
                 <p className="text-xs text-gray-500">Our Price</p>
-                <p className="text-4xl font-bold text-green-600">₹{product.price}<span className="text-lg text-gray-500">/{product.unit || 'kg'}</span></p>
+                <p className="text-4xl font-bold text-green-600">â‚¹{product.price}<span className="text-lg text-gray-500">/{product.unit || 'kg'}</span></p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-gray-500">Mandi Price</p>
-                <p className="text-xl font-semibold text-gray-500 line-through">₹{product.mandiPrice}/{product.unit || 'kg'}</p>
-                <p className="text-xs text-green-600 font-medium">You save ₹{Math.max(0, product.mandiPrice - product.price)}/{product.unit || 'kg'}</p>
+                <p className="text-xl font-semibold text-gray-500 line-through">â‚¹{product.mandiPrice}/{product.unit || 'kg'}</p>
+                <p className="text-xs text-green-600 font-medium">You save â‚¹{Math.max(0, product.mandiPrice - product.price)}/{product.unit || 'kg'}</p>
               </div>
             </div>
             <div className="flex gap-2">
@@ -121,7 +121,7 @@ export default function ProductDetailPage() {
               <span className="w-12 text-center font-semibold">{qty}</span>
               <button onClick={() => setQty(q => Math.min(product.quantity, q + 1))} className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-700 flex items-center justify-center hover:bg-gray-50 font-bold">+</button>
             </div>
-            <span className="text-sm text-gray-500">= ₹{(product.price * qty).toFixed(0)}</span>
+            <span className="text-sm text-gray-500">= â‚¹{(product.price * qty).toFixed(0)}</span>
           </div>
 
           <div className="flex gap-3">
@@ -133,7 +133,7 @@ export default function ProductDetailPage() {
 
           <div className="mt-4 flex items-center gap-2 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl text-sm text-blue-700 dark:text-blue-400">
             <FaLeaf />
-            <span>Payment held in <strong>Escrow</strong> — released to farmer only after delivery</span>
+            <span>Payment held in <strong>Escrow</strong> â€” released to farmer only after delivery</span>
           </div>
         </div>
       </div>
@@ -150,7 +150,7 @@ export default function ProductDetailPage() {
               <p className="text-sm text-gray-500">{product.farmerId?.city || product.city}, {product.farmerId?.state || product.state}</p>
             </div>
           </div>
-          {product.farmerId?.phone && <p className="text-sm text-gray-500">📞 {product.farmerId.phone}</p>}
+          {product.farmerId?.phone && <p className="text-sm text-gray-500">ðŸ“ž {product.farmerId.phone}</p>}
         </div>
 
         <div className="card">
@@ -188,3 +188,4 @@ export default function ProductDetailPage() {
     </div>
   );
 }
+
