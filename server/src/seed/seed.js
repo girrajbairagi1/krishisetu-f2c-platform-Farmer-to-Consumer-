@@ -59,8 +59,8 @@ const seed = async () => {
     },
     {
       name: 'KrishiSetu Admin',
-      email: 'rammilanlodhi822@gmail.com',
-      password: await bcrypt.hash('7748873679', salt),
+      email: 'girrajbairagi11@gmail.com',
+      password: await bcrypt.hash(process.env.ADMIN_PASSWORD, salt),
       phone: '9876543213',
       role: 'admin',
       address: 'KrishiSetu HQ',
@@ -986,7 +986,7 @@ const seed = async () => {
 
   console.log('\n✅ Database seeded successfully!');
   console.log(`✅ ${products.length} products seeded across all categories`);
-  console.log('✅ Admin: rammilanlodhi822@gmail.com');
+  console.log('✅ Admin: girrajbairagi11@gmail.com');
   process.exit(0);
 };
 
